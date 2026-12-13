@@ -1,0 +1,24 @@
+{
+    "dataset_name": "NCHS Linked Birth-Infant Death Cohort 2023",
+    "num_records": 19468,
+    "num_features": 6,
+    "features": [
+        "dob_mm",
+        "sex",
+        "dbwt",
+        "combgest",
+        "dplural",
+        "restatus"
+    ],
+    "target_variable": "neonatal_death",
+    "target_prevalence": {
+        "survivors_0": 6840,
+        "neonatal_deaths_1": 12628,
+        "prevalence_ratio": 0.6486542017670023
+    },
+    "data_sources": [
+        "VS2023LINK.Public.USNUMPUB_R2024_11_27",
+        "VS2024LINK.Public.USNUMPUB_R2026_01_14"
+    ],
+    "compression_type": "snappy"
+}

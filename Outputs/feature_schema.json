@@ -1,0 +1,199 @@
+{
+    "model_name": "CatBoost",
+    "target_variable": "neonatal_death",
+    "target_description": "Probability of neonatal mortality (0-27 days) vs postneonatal mortality (28-364 days) among linked infant deaths",
+    "numerical_features": [
+        "dbwt",
+        "combgest"
+    ],
+    "categorical_features": [
+        "dob_mm",
+        "sex",
+        "dplural",
+        "restatus"
+    ],
+    "feature_allowlist": [
+        "dob_mm",
+        "sex",
+        "dbwt",
+        "combgest",
+        "dplural",
+        "restatus"
+    ],
+    "processed_features": [
+        "dbwt",
+        "combgest",
+        "dob_mm_1",
+        "dob_mm_2",
+        "dob_mm_3",
+        "dob_mm_4",
+        "dob_mm_5",
+        "dob_mm_6",
+        "dob_mm_7",
+        "dob_mm_8",
+        "dob_mm_9",
+        "dob_mm_10",
+        "dob_mm_11",
+        "dob_mm_12",
+        "sex_1",
+        "sex_2",
+        "dplural_1",
+        "dplural_2",
+        "dplural_3",
+        "dplural_4",
+        "restatus_1",
+        "restatus_2",
+        "restatus_3"
+    ],
+    "decision_threshold": 0.37999999999999995,
+    "abstention_window": [
+        0.22999999999999995,
+        0.5299999999999999
+    ],
+    "baseline_neonatal_rate": 0.6486451778605368,
+    "shap_base_value": 0.2751590151136394,
+    "global_feature_importance": {
+        "dbwt": 1.0727027229293105,
+        "combgest": 0.4516467564355739,
+        "dob_mm": 0.08516359374831398,
+        "restatus": 0.05396174892414396,
+        "dplural": 0.03185713888216083,
+        "sex": 0.022350928444228337
+    },
+    "test_metrics": {
+        "auc_roc": 0.8131149495538794,
+        "pr_auc": 0.901098882723385,
+        "brier_score": 0.16519588491263446,
+        "log_loss": 0.48608953283435347
+    },
+    "ui_controls": {
+        "dbwt": {
+            "label": "Birth Weight (grams)",
+            "type": "number",
+            "min": 200,
+            "max": 8000,
+            "default": 3200,
+            "unit": "g"
+        },
+        "combgest": {
+            "label": "Gestational Age (weeks)",
+            "type": "number",
+            "min": 17,
+            "max": 47,
+            "default": 38,
+            "unit": "weeks"
+        },
+        "sex": {
+            "label": "Infant Sex",
+            "type": "select",
+            "options": [
+                {
+                    "value": 1,
+                    "label": "Male (M)"
+                },
+                {
+                    "value": 2,
+                    "label": "Female (F)"
+                }
+            ],
+            "default": 1
+        },
+        "dplural": {
+            "label": "Plurality",
+            "type": "select",
+            "options": [
+                {
+                    "value": 1,
+                    "label": "Singleton"
+                },
+                {
+                    "value": 2,
+                    "label": "Twin"
+                },
+                {
+                    "value": 3,
+                    "label": "Triplet"
+                },
+                {
+                    "value": 4,
+                    "label": "Quadruplet+"
+                }
+            ],
+            "default": 1
+        },
+        "dob_mm": {
+            "label": "Birth Month",
+            "type": "select",
+            "options": [
+                {
+                    "value": 1,
+                    "label": "Month 1"
+                },
+                {
+                    "value": 2,
+                    "label": "Month 2"
+                },
+                {
+                    "value": 3,
+                    "label": "Month 3"
+                },
+                {
+                    "value": 4,
+                    "label": "Month 4"
+                },
+                {
+                    "value": 5,
+                    "label": "Month 5"
+                },
+                {
+                    "value": 6,
+                    "label": "Month 6"
+                },
+                {
+                    "value": 7,
+                    "label": "Month 7"
+                },
+                {
+                    "value": 8,
+                    "label": "Month 8"
+                },
+                {
+                    "value": 9,
+                    "label": "Month 9"
+                },
+                {
+                    "value": 10,
+                    "label": "Month 10"
+                },
+                {
+                    "value": 11,
+                    "label": "Month 11"
+                },
+                {
+                    "value": 12,
+                    "label": "Month 12"
+                }
+            ],
+            "default": 6
+        },
+        "restatus": {
+            "label": "Residency Status",
+            "type": "select",
+            "options": [
+                {
+                    "value": 1,
+                    "label": "US Resident"
+                },
+                {
+                    "value": 2,
+                    "label": "Intrastate Non-Resident"
+                },
+                {
+                    "value": 3,
+                    "label": "Interstate Non-Resident"
+                }
+            ],
+            "default": 1
+        }
+    }
+}

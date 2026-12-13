@@ -1,0 +1,9 @@
+{
+    "model": "CatBoost",
+    "calibrated": true,
+    "selected_threshold": 0.37999999999999995,
+    "test_auc_roc": 0.8131149495538794,
+    "test_pr_auc": 0.901098882723385,
+    "test_brier_score": 0.16519588491263446,
+    "test_log_loss": 0.48608953283435347
+}
