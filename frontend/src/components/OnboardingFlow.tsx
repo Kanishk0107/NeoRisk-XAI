@@ -472,6 +472,10 @@ export function NameEntryPage({ initialName = "", onComplete }: NameEntryProps) 
       setError(res.error ?? "Invalid display name.");
       return;
     }
+    if (res.cleaned.length < 2) {
+      setError("Please enter your name (at least 2 characters) to continue.");
+      return;
+    }
     setError(null);
     setSubmitting(true);
     onComplete(res.cleaned);
@@ -518,6 +522,8 @@ export function NameEntryPage({ initialName = "", onComplete }: NameEntryProps) 
             <input
               id="display-name-input"
               type="text"
+              required
+              minLength={2}
               maxLength={40}
               placeholder="Your name"
               value={name}
@@ -531,8 +537,7 @@ export function NameEntryPage({ initialName = "", onComplete }: NameEntryProps) 
           </div>
 
           <p id="name-helper" className="mt-2 text-[11px] text-[#8095B8]">
-            Optional local greeting only. Never sent to the prediction API. Leave blank
-            for neutral &ldquo;Welcome&rdquo;.
+            Required for your local greeting only. Never sent to the prediction API.
           </p>
 
           {error && (
