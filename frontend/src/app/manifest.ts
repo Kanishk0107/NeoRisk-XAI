@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Experimental research demonstration for retrospective neonatal mortality risk estimation using calibrated CatBoost and exact TreeSHAP.",
     start_url: "/",
     display: "standalone",
-    background_color: "#050B18",
-    theme_color: "#050B18",
+    background_color: "#203d34",
+    theme_color: "#203d34",
     icons: [
       {
         src: "/logo.png",

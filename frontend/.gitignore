@@ -3,3 +3,7 @@ node_modules/
 out/
 .env*.local
 npm-debug.log*
+
+# Browser verification output
+test-results/
+playwright-report/

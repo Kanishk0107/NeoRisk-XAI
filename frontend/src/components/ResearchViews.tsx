@@ -25,7 +25,7 @@ export function PerformanceView() {
     <div className="space-y-5 sm:space-y-6">
       {/* Real Cohort Controls — NO decorative date filters for fixed retrospective cohort (Section 8.1) */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="glass-card grid grid-cols-4 gap-1 rounded-full p-1 text-center text-[11px] font-bold sm:inline-grid sm:w-auto sm:px-1.5">
+        <div className="study-panel grid grid-cols-2 sm:grid-cols-4 gap-1 rounded-md p-1 text-center text-xs font-bold sm:inline-grid sm:w-auto sm:px-1.5">
           {(
             [
               { id: "all", label: "All" },
@@ -37,11 +37,12 @@ export function PerformanceView() {
             <button
               key={tab.id}
               type="button"
+              aria-pressed={segment===tab.id}
               onClick={() => setSegment(tab.id)}
-              className={`tap-press min-h-[38px] rounded-full px-3 transition ${
+              className={`tap-press min-h-[38px] rounded-md px-3 transition ${
                 segment === tab.id
-                  ? "bg-gradient-to-r from-[#168BFF] to-[#36D9F5] text-white shadow-sm"
-                  : "text-[#8095B8] hover:text-white"
+                  ? "bg-accent text-white shadow-sm"
+                  : "text-muted hover:text-accent"
               }`}
             >
               {tab.label}
@@ -49,24 +50,24 @@ export function PerformanceView() {
           ))}
         </div>
 
-        <span className="rounded-full border border-slate-700/80 bg-slate-900/70 px-3 py-1.5 text-[11px] font-medium text-[#B7C7E2]">
+        <span className="rounded-md border border-line bg-inset px-3 py-1.5 text-xs font-medium text-body">
           Cohort: US NCHS 2023 Retrospective · Test n = 1,947
         </span>
       </div>
 
       {/* Verified Analytics Insight Card (Section 8.4) */}
-      <div className="glass-card-strong rounded-[22px] p-4 sm:p-5">
-        <div className="text-xs font-bold tracking-wide text-[#36D9F5] uppercase">
-          Verified Evaluation Summary
+      <div className="study-panel-emphasis rounded-md p-4 sm:p-5">
+        <div className="text-xs font-bold tracking-wide text-accent uppercase">
+          Test-set performance
         </div>
-        <p className="mt-1 text-sm leading-relaxed text-[#F5F8FF]">
+        <p className="mt-1 text-sm leading-relaxed text-ink">
           Average Precision on the held-out test partition:{" "}
-          <strong className="font-mono text-[#36D9F5]">
+          <strong className="font-mono text-accent">
             {TEST_METRICS_SUMMARY.prAuc.toFixed(4)}
           </strong>{" "}
           (95% CI: {TEST_METRICS_SUMMARY.prAucCi}). Positive neonatal-event prevalence
           in clean cohort:{" "}
-          <strong className="font-mono text-[#F5F8FF]">
+          <strong className="font-mono text-ink">
             {COHORT_SUMMARY.neonatalSharePct}%
           </strong>{" "}
           ({COHORT_SUMMARY.neonatalCount.toLocaleString()} /{" "}
@@ -76,51 +77,51 @@ export function PerformanceView() {
 
       {/* Headline Rare-Outcome Metrics (No Accuracy Headline) */}
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4 xl:gap-4">
-        <div className="glass-card rounded-2xl p-4 sm:p-5">
-          <div className="text-[11px] font-semibold text-[#8095B8] uppercase">
+        <div className="study-panel rounded-md p-4 sm:p-5">
+          <div className="text-xs font-semibold text-muted uppercase">
             Test PR-AUC (AP)
           </div>
-          <div className="mt-1.5 text-2xl font-black text-[#36D9F5] tabular-nums sm:text-3xl">
+          <div className="mt-1.5 text-2xl font-black text-accent tabular-nums sm:text-3xl">
             {TEST_METRICS_SUMMARY.prAuc.toFixed(4)}
           </div>
-          <div className="mt-1 text-[11px] text-[#B7C7E2]">
+          <div className="mt-1 text-xs text-body">
             95% CI: {TEST_METRICS_SUMMARY.prAucCi}
           </div>
         </div>
 
-        <div className="glass-card rounded-2xl p-4 sm:p-5">
-          <div className="text-[11px] font-semibold text-[#8095B8] uppercase">
+        <div className="study-panel rounded-md p-4 sm:p-5">
+          <div className="text-xs font-semibold text-muted uppercase">
             Test AUROC
           </div>
-          <div className="mt-1.5 text-2xl font-black text-[#F5F8FF] tabular-nums sm:text-3xl">
+          <div className="mt-1.5 text-2xl font-black text-ink tabular-nums sm:text-3xl">
             {TEST_METRICS_SUMMARY.aucRoc.toFixed(4)}
           </div>
-          <div className="mt-1 text-[11px] text-[#B7C7E2]">
+          <div className="mt-1 text-xs text-body">
             95% CI: {TEST_METRICS_SUMMARY.aucRocCi}
           </div>
         </div>
 
-        <div className="glass-card rounded-2xl p-4 sm:p-5">
-          <div className="text-[11px] font-semibold text-[#8095B8] uppercase">
+        <div className="study-panel rounded-md p-4 sm:p-5">
+          <div className="text-xs font-semibold text-muted uppercase">
             Sensitivity / Precision
           </div>
-          <div className="mt-1.5 text-2xl font-black text-[#F5F8FF] tabular-nums sm:text-3xl">
+          <div className="mt-1.5 text-2xl font-black text-ink tabular-nums sm:text-3xl">
             {TEST_METRICS_SUMMARY.neonatalRecall} /{" "}
             {TEST_METRICS_SUMMARY.neonatalPrecision}
           </div>
-          <div className="mt-1 text-[11px] text-[#B7C7E2]">
+          <div className="mt-1 text-xs text-body">
             F1 {TEST_METRICS_SUMMARY.neonatalF1} @0.38 threshold
           </div>
         </div>
 
-        <div className="glass-card rounded-2xl p-4 sm:p-5">
-          <div className="text-[11px] font-semibold text-[#8095B8] uppercase">
+        <div className="study-panel rounded-md p-4 sm:p-5">
+          <div className="text-xs font-semibold text-muted uppercase">
             Brier / Log-Loss
           </div>
-          <div className="mt-1.5 text-2xl font-black text-[#F5F8FF] tabular-nums sm:text-3xl">
+          <div className="mt-1.5 text-2xl font-black text-ink tabular-nums sm:text-3xl">
             {TEST_METRICS_SUMMARY.brierScore}
           </div>
-          <div className="mt-1 text-[11px] text-[#B7C7E2]">
+          <div className="mt-1 text-xs text-body">
             LogLoss {TEST_METRICS_SUMMARY.logLoss} · Retained PR{" "}
             {TEST_METRICS_SUMMARY.abstention.retainedPrAuc.toFixed(4)}
           </div>
@@ -129,11 +130,11 @@ export function PerformanceView() {
 
       {/* Model Comparison */}
       {(segment === "all" || segment === "models") && (
-        <div className="glass-card rounded-[24px] p-4 sm:p-6">
-          <h2 className="text-base font-bold text-[#F5F8FF] sm:text-lg">
+        <div className="study-panel rounded-md p-4 sm:p-6">
+          <h2 className="text-base font-bold text-ink sm:text-lg">
             Completed Experiment Benchmark (Validation, n = 1,947)
           </h2>
-          <p className="mt-1 text-xs text-[#8095B8]">
+          <p className="mt-1 text-xs text-muted">
             Trained on the 15,574-row preprocessed split with class balancing.
           </p>
 
@@ -141,29 +142,29 @@ export function PerformanceView() {
             {MODEL_BENCHMARK_TABLE.map((row) => (
               <div
                 key={row.model}
-                className={`rounded-2xl border p-3.5 ${
+                className={`rounded-md border p-3.5 ${
                   row.isChampion
                     ? "border-cyan-400/45 bg-cyan-500/10"
-                    : "border-slate-800 bg-slate-950/60"
+                    : "border-line bg-inset"
                 }`}
               >
-                <div className="text-xs font-bold text-[#F5F8FF]">{row.model}</div>
-                <div className="mt-2 grid grid-cols-3 gap-2 text-[11px]">
+                <div className="text-xs font-bold text-ink">{row.model}</div>
+                <div className="mt-2 grid grid-cols-3 gap-2 text-xs">
                   <div>
-                    <div className="text-[#8095B8]">Val AUROC</div>
-                    <div className="font-mono font-bold text-[#B7C7E2]">
+                    <div className="text-muted">Val AUROC</div>
+                    <div className="font-mono font-bold text-body">
                       {row.valAuc.toFixed(4)}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[#8095B8]">Val AP</div>
-                    <div className="font-mono font-bold text-[#36D9F5]">
+                    <div className="text-muted">Val AP</div>
+                    <div className="font-mono font-bold text-accent">
                       {row.valPrAuc.toFixed(4)}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[#8095B8]">Brier</div>
-                    <div className="font-mono font-bold text-[#F5F8FF]">
+                    <div className="text-muted">Brier</div>
+                    <div className="font-mono font-bold text-ink">
                       {row.valBrier.toFixed(4)}
                     </div>
                   </div>
@@ -175,7 +176,7 @@ export function PerformanceView() {
           <div className="mt-4 hidden overflow-x-auto sm:block">
             <table className="w-full border-collapse text-left text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-slate-700 text-[11px] font-semibold text-[#8095B8] uppercase">
+                <tr className="border-b border-line text-xs font-semibold text-muted uppercase">
                   <th className="px-3 py-2.5">Model Candidate</th>
                   <th className="px-3 py-2.5">Train AUROC</th>
                   <th className="px-3 py-2.5">Val AUROC</th>
@@ -184,20 +185,20 @@ export function PerformanceView() {
                   <th className="px-3 py-2.5">Val Log-Loss</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/80">
+              <tbody className="divide-y divide-line">
                 {MODEL_BENCHMARK_TABLE.map((row) => (
                   <tr
                     key={row.model}
                     className={
                       row.isChampion
-                        ? "bg-cyan-500/10 font-semibold text-[#F5F8FF]"
-                        : "text-[#B7C7E2]"
+                        ? "bg-cyan-500/10 font-semibold text-ink"
+                        : "text-body"
                     }
                   >
                     <td className="px-3 py-2.5">{row.model}</td>
                     <td className="px-3 py-2.5 font-mono">{row.trainAuc.toFixed(4)}</td>
                     <td className="px-3 py-2.5 font-mono">{row.valAuc.toFixed(4)}</td>
-                    <td className="px-3 py-2.5 font-mono text-[#36D9F5]">
+                    <td className="px-3 py-2.5 font-mono text-accent">
                       {row.valPrAuc.toFixed(4)}
                     </td>
                     <td className="px-3 py-2.5 font-mono">{row.valBrier.toFixed(4)}</td>
@@ -212,8 +213,8 @@ export function PerformanceView() {
 
       {/* Subgroup Audit */}
       {(segment === "all" || segment === "subgroups") && (
-        <div className="glass-card rounded-[24px] p-4 sm:p-6">
-          <h2 className="text-base font-bold text-[#F5F8FF] sm:text-lg">
+        <div className="study-panel rounded-md p-4 sm:p-6">
+          <h2 className="text-base font-bold text-ink sm:text-lg">
             Subgroup Performance Audit (Test Set, n = 1,947)
           </h2>
 
@@ -221,22 +222,22 @@ export function PerformanceView() {
             {SUBGROUP_FAIRNESS_TABLE.map((row) => (
               <div
                 key={`${row.feature}-${row.subgroup}`}
-                className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-950/60 p-3.5"
+                className="flex items-center justify-between rounded-md border border-line bg-inset p-3.5"
               >
                 <div>
-                  <div className="text-[10px] font-semibold text-[#8095B8] uppercase">
+                  <div className="text-xs font-semibold text-muted uppercase">
                     {row.feature}
                   </div>
-                  <div className="text-xs font-bold text-[#F5F8FF]">
+                  <div className="text-xs font-bold text-ink">
                     {row.subgroup}
                   </div>
-                  <div className="text-[11px] text-[#8095B8]">
+                  <div className="text-xs text-muted">
                     {row.events}/{row.samples} neonatal
                   </div>
                 </div>
                 <div className="text-right font-mono text-xs">
-                  <div className="text-[#B7C7E2]">AUROC {row.aucRoc.toFixed(4)}</div>
-                  <div className="text-[#36D9F5]">AP {row.prAuc.toFixed(4)}</div>
+                  <div className="text-body">AUROC {row.aucRoc.toFixed(4)}</div>
+                  <div className="text-accent">AP {row.prAuc.toFixed(4)}</div>
                 </div>
               </div>
             ))}
@@ -245,7 +246,7 @@ export function PerformanceView() {
           <div className="mt-4 hidden overflow-x-auto sm:block">
             <table className="w-full border-collapse text-left text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-slate-700 text-[11px] font-semibold text-[#8095B8] uppercase">
+                <tr className="border-b border-line text-xs font-semibold text-muted uppercase">
                   <th className="px-3 py-2.5">Attribute</th>
                   <th className="px-3 py-2.5">Subgroup</th>
                   <th className="px-3 py-2.5">Samples</th>
@@ -254,17 +255,17 @@ export function PerformanceView() {
                   <th className="px-3 py-2.5">AP (PR-AUC)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/80 text-[#B7C7E2]">
+              <tbody className="divide-y divide-line text-body">
                 {SUBGROUP_FAIRNESS_TABLE.map((row) => (
                   <tr key={`${row.feature}-${row.subgroup}`}>
-                    <td className="px-3 py-2.5 text-[#8095B8]">{row.feature}</td>
-                    <td className="px-3 py-2.5 font-semibold text-[#F5F8FF]">
+                    <td className="px-3 py-2.5 text-muted">{row.feature}</td>
+                    <td className="px-3 py-2.5 font-semibold text-ink">
                       {row.subgroup}
                     </td>
                     <td className="px-3 py-2.5 font-mono">{row.samples}</td>
                     <td className="px-3 py-2.5 font-mono">{row.events}</td>
                     <td className="px-3 py-2.5 font-mono">{row.aucRoc.toFixed(4)}</td>
-                    <td className="px-3 py-2.5 font-mono text-[#36D9F5]">
+                    <td className="px-3 py-2.5 font-mono text-accent">
                       {row.prAuc.toFixed(4)}
                     </td>
                   </tr>
@@ -289,8 +290,8 @@ export function ExplainabilityView() {
 
   return (
     <div className="space-y-6">
-      <div className="glass-card flex items-start gap-3 rounded-2xl border-amber-400/30 bg-amber-500/10 p-4 text-xs leading-relaxed text-[#F5F8FF]">
-        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#F4C66D]" />
+      <div className="study-panel flex items-start gap-3 rounded-md border-amber-400/30 bg-amber-500/10 p-4 text-xs leading-relaxed text-ink">
+        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-ochre" />
         <div>
           <strong>Causal Disclaimer:</strong> SHAP values quantify how each delivery
           predictor contributed to the CatBoost model&apos;s log-odds output on the
@@ -300,11 +301,11 @@ export function ExplainabilityView() {
         </div>
       </div>
 
-      <div className="glass-card rounded-[24px] p-5 sm:p-6">
-        <h2 className="text-base font-bold text-[#F5F8FF] sm:text-lg">
+      <div className="study-panel rounded-md p-5 sm:p-6">
+        <h2 className="text-base font-bold text-ink sm:text-lg">
           Global SHAP Importance (Aggregated Across 300 Test Records)
         </h2>
-        <p className="mt-1 text-xs text-[#8095B8]">
+        <p className="mt-1 text-xs text-muted">
           Mean absolute TreeSHAP attributions summed back from 23 one-hot encoded
           columns to the 6 clinical features.
         </p>
@@ -313,19 +314,19 @@ export function ExplainabilityView() {
           {GLOBAL_SHAP_TABLE.map((row) => (
             <div key={row.feature}>
               <div className="mb-1 flex justify-between text-xs">
-                <span className="font-semibold text-[#F5F8FF]">
-                  {row.label} (<code className="text-[#36D9F5]">{row.feature}</code>)
+                <span className="font-semibold text-ink">
+                  {row.label} (<code className="text-accent">{row.feature}</code>)
                 </span>
-                <span className="font-mono text-[#B7C7E2]">
+                <span className="font-mono text-body">
                   {row.meanAbsShap.toFixed(4)} ({row.sharePct.toFixed(1)}%)
                 </span>
               </div>
-              <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+              <div className="h-2.5 w-full overflow-hidden rounded-md bg-inset">
                 <div
-                  className="h-full rounded-full"
+                  className="h-full rounded-md"
                   style={{
                     width: `${row.sharePct}%`,
-                    background: "linear-gradient(90deg, #168BFF, #36D9F5)",
+                    background: "var(--color-accent)",
                   }}
                 />
               </div>
@@ -347,16 +348,16 @@ export function MethodologyView() {
 
   return (
     <div className="space-y-6">
-      <div className="glass-card rounded-[24px] p-5 sm:p-6">
-        <h2 className="text-lg font-bold text-[#F5F8FF] sm:text-xl">
+      <div className="study-panel rounded-md p-5 sm:p-6">
+        <h2 className="text-lg font-bold text-ink sm:text-xl">
           Cohort Construction, Leakage Control &amp; Calibration Pipeline
         </h2>
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
-            <h3 className="text-sm font-bold text-[#36D9F5]">
+          <div className="rounded-md border border-line bg-inset p-4">
+            <h3 className="text-sm font-bold text-accent">
               1. Fixed-Width NCHS Cohort Parsing
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#B7C7E2]">
+            <p className="mt-1.5 text-xs leading-relaxed text-body">
               Parsed <code>VS2023LINK.Public.USNUMPUB_R2024_11_27</code> (19,947 rows)
               and <code>VS2024LINK.Public.USNUMPUB_R2026_01_14</code> (19,836 rows),
               filtering to 2023 US-resident births (<code>19,743</code> rows), removing
@@ -367,11 +368,11 @@ export function MethodologyView() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
-            <h3 className="text-sm font-bold text-[#36D9F5]">
+          <div className="rounded-md border border-line bg-inset p-4">
+            <h3 className="text-sm font-bold text-accent">
               2. Outcome &amp; At-Birth Allowlist
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#B7C7E2]">
+            <p className="mt-1.5 text-xs leading-relaxed text-body">
               Target <code>neonatal_death = 1</code> when <code>ager5</code> ∈{" "}
               {"{1, 2, 3, 4}"} (0–27 days, {COHORT_SUMMARY.neonatalCount.toLocaleString()}{" "}
               cases) vs. <code>0</code> for postneonatal 28–364 days (
@@ -381,11 +382,11 @@ export function MethodologyView() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
-            <h3 className="text-sm font-bold text-[#36D9F5]">
+          <div className="rounded-md border border-line bg-inset p-4">
+            <h3 className="text-sm font-bold text-accent">
               3. Stratified Splits &amp; Scaling
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#B7C7E2]">
+            <p className="mt-1.5 text-xs leading-relaxed text-body">
               Stratified 80/10/10 partition: Train{" "}
               {COHORT_SUMMARY.splits.train.total.toLocaleString()} / Val{" "}
               {COHORT_SUMMARY.splits.val.total.toLocaleString()} / Test{" "}
@@ -395,11 +396,11 @@ export function MethodologyView() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
-            <h3 className="text-sm font-bold text-[#36D9F5]">
+          <div className="rounded-md border border-line bg-inset p-4">
+            <h3 className="text-sm font-bold text-accent">
               4. Calibration &amp; Uncertainty Abstention
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#B7C7E2]">
+            <p className="mt-1.5 text-xs leading-relaxed text-body">
               Champion CatBoost is calibrated via 5-fold Platt sigmoid scaling (Brier
               improved to 0.1652). Predictions inside <strong>[0.23, 0.53]</strong> are
               flagged for abstention/review, raising retained-case AP to{" "}
@@ -417,13 +418,13 @@ export function MethodologyView() {
 export function AboutView() {
   return (
     <div className="space-y-6">
-      <div className="glass-card rounded-[24px] p-5 sm:p-6">
-        <h2 className="text-lg font-bold text-[#F5F8FF] sm:text-xl">
+      <div className="study-panel rounded-md p-5 sm:p-6">
+        <h2 className="text-lg font-bold text-ink sm:text-xl">
           About NeoRisk-XAI &amp; Important Limitations
         </h2>
-        <div className="mt-4 space-y-4 text-sm leading-relaxed text-[#B7C7E2]">
-          <div className="flex items-start gap-3 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-4 text-xs text-[#F5F8FF]">
-            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#FF788D]" />
+        <div className="mt-4 space-y-4 text-sm leading-relaxed text-body">
+          <div className="flex items-start gap-3 rounded-md border border-rose-400/35 bg-rose-500/10 p-4 text-xs text-ink">
+            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-danger" />
             <div>
               <strong>Not a Medical Device:</strong> NeoRisk-XAI is an experimental
               academic/research prototype. It is not cleared or validated for clinical

@@ -1,56 +1,51 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import AppShell, { ApiStatusInfo } from "@/components/AppShell";
-import HistoryView from "@/components/HistoryView";
-import MoreView from "@/components/MoreView";
-import {
-  InstructionsPage,
-  IntroCarousel,
-  NameEntryPage,
-  SplashScreen,
-} from "@/components/OnboardingFlow";
+import { InstructionsPage } from "@/components/OnboardingFlow";
 import OverviewView from "@/components/OverviewView";
-import PredictorView from "@/components/PredictorView";
-import {
-  AboutView,
-  ExplainabilityView,
-  MethodologyView,
-  PerformanceView,
-} from "@/components/ResearchViews";
 import { getModelStatus, NeoRiskApiError } from "@/lib/api/neoriskApi";
 import { PredictionResult } from "@/lib/neoriskModel";
 import {
-  getOnboardingComplete,
-  getSplashSeen,
   getStoredDisplayName,
-  markOnboardingComplete,
-  markSplashSeen,
   PageId,
   SessionHistoryEntry,
   setStoredDisplayName,
 } from "@/lib/storage";
 
-type BootStep =
-  | "booting"
-  | "splash"
-  | "intro"
-  | "how_it_works"
-  | "name_entry"
-  | "home";
+const HistoryView = dynamic(() => import("@/components/HistoryView"));
+const MoreView = dynamic(() => import("@/components/MoreView"));
+const PredictorView = dynamic(() => import("@/components/PredictorView"));
+const AboutView = dynamic(() =>
+  import("@/components/ResearchViews").then((module) => module.AboutView),
+);
+const ExplainabilityView = dynamic(() =>
+  import("@/components/ResearchViews").then(
+    (module) => module.ExplainabilityView,
+  ),
+);
+const MethodologyView = dynamic(() =>
+  import("@/components/ResearchViews").then((module) => module.MethodologyView),
+);
+const PerformanceView = dynamic(() =>
+  import("@/components/ResearchViews").then((module) => module.PerformanceView),
+);
 
 export default function HomePage() {
-  const [flowStep, setFlowStep] = useState<BootStep>("booting");
-  const [introSlide, setIntroSlide] = useState<number>(0);
   const [reopenedHowItWorks, setReopenedHowItWorks] = useState(false);
 
   const [activePage, setActivePage] = useState<PageId>("overview");
   const [displayName, setDisplayName] = useState("");
   // Session-only in-memory history (Section 9 & 15 — never persisted to localStorage)
-  const [sessionHistory, setSessionHistory] = useState<SessionHistoryEntry[]>([]);
+  const [sessionHistory, setSessionHistory] = useState<SessionHistoryEntry[]>(
+    [],
+  );
   const [inspectedResult, setInspectedResult] =
     useState<PredictionResult | null>(null);
-  const [apiStatus, setApiStatus] = useState<ApiStatusInfo>({ state: "checking" });
+  const [apiStatus, setApiStatus] = useState<ApiStatusInfo>({
+    state: "checking",
+  });
 
   const checkApiStatus = useCallback(async () => {
     setApiStatus((prev) => ({ ...prev, state: "checking" }));
@@ -74,29 +69,36 @@ export default function HomePage() {
   useEffect(() => {
     setDisplayName(getStoredDisplayName());
     void checkApiStatus();
-
-    const onboardingDone = getOnboardingComplete();
-    if (onboardingDone) {
-      // Returning visit: skip splash & onboarding immediately -> Home (Section 3.1)
-      setFlowStep("home");
-      return;
-    }
-
-    const splashAlreadySeen = getSplashSeen();
-    if (splashAlreadySeen) {
-      // Splash seen previously, resume onboarding at Intro Slide 1 (Section 15)
-      setFlowStep("intro");
-      return;
-    }
-
-    // First-ever launch: show splash once for ~1.35s, record flag, then enter Intro Slide 1
-    setFlowStep("splash");
-    const timer = window.setTimeout(() => {
-      markSplashSeen();
-      setFlowStep("intro");
-    }, 1350);
-    return () => window.clearTimeout(timer);
   }, [checkApiStatus]);
+
+  useEffect(() => {
+    const readLocation = () => {
+      const page = window.location.hash.slice(1);
+      const pages: PageId[] = [
+        "overview",
+        "predict",
+        "analytics",
+        "history",
+        "explainability",
+        "methodology",
+        "about",
+        "more",
+      ];
+      setActivePage(pages.find((item) => item === page) ?? "overview");
+      setReopenedHowItWorks(false);
+      window.scrollTo(0, 0);
+    };
+    readLocation();
+    window.addEventListener("hashchange", readLocation);
+    return () => window.removeEventListener("hashchange", readLocation);
+  }, []);
+
+  const navigate = (page: PageId) => {
+    if (page !== "predict") setInspectedResult(null);
+    window.location.hash = page;
+    setActivePage(page);
+    window.scrollTo(0, 0);
+  };
 
   const handleRecordEstimate = (result: PredictionResult) => {
     const entry: SessionHistoryEntry = {
@@ -113,7 +115,7 @@ export default function HomePage() {
 
   const handleInspectHistoryEntry = (entry: SessionHistoryEntry) => {
     setInspectedResult(entry.result);
-    setActivePage("predict");
+    navigate("predict");
   };
 
   const handleClearName = () => {
@@ -126,67 +128,14 @@ export default function HomePage() {
     setDisplayName(name);
   };
 
-  if (flowStep === "booting") {
-    return <div className="min-h-screen" style={{ backgroundColor: "var(--nr-bg-deep)" }} />;
-  }
-
-  if (flowStep === "splash") {
-    return <SplashScreen />;
-  }
-
-  if (flowStep === "intro") {
-    return (
-      <IntroCarousel
-        initialSlide={introSlide}
-        onSlideChange={setIntroSlide}
-        onFinishToHowItWorks={() => setFlowStep("how_it_works")}
-        onSkipToHowItWorks={() => setFlowStep("how_it_works")}
-      />
-    );
-  }
-
-  if (flowStep === "how_it_works") {
-    return (
-      <InstructionsPage
-        isMandatoryFirstVisit={true}
-        onBackToCarousel={() => setFlowStep("intro")}
-        onAcknowledge={() => setFlowStep("name_entry")}
-      />
-    );
-  }
-
-  if (flowStep === "name_entry") {
-    return (
-      <NameEntryPage
-        initialName={displayName}
-        onComplete={(name) => {
-          setStoredDisplayName(name);
-          setDisplayName(name);
-          markOnboardingComplete();
-          setFlowStep("home");
-          setActivePage("overview");
-        }}
-      />
-    );
-  }
-
   if (reopenedHowItWorks) {
-    return (
-      <InstructionsPage
-        isMandatoryFirstVisit={false}
-        onAcknowledge={() => setReopenedHowItWorks(false)}
-        onCloseReopened={() => setReopenedHowItWorks(false)}
-      />
-    );
+    return <InstructionsPage onClose={() => setReopenedHowItWorks(false)} />;
   }
 
   return (
     <AppShell
       activePage={activePage}
-      onNavigate={(page) => {
-        if (page !== "predict") setInspectedResult(null);
-        setActivePage(page);
-      }}
+      onNavigate={navigate}
       displayName={displayName}
       onClearName={handleClearName}
       onClearHistory={() => setSessionHistory([])}
@@ -198,7 +147,7 @@ export default function HomePage() {
         <OverviewView
           displayName={displayName}
           history={sessionHistory}
-          onNavigate={setActivePage}
+          onNavigate={navigate}
           onSelectHistoryEntry={handleInspectHistoryEntry}
         />
       )}
@@ -207,7 +156,7 @@ export default function HomePage() {
           inspectedResult={inspectedResult}
           onClearInspected={() => setInspectedResult(null)}
           onRecordEstimate={handleRecordEstimate}
-          onNavigate={setActivePage}
+          onNavigate={navigate}
         />
       )}
       {activePage === "analytics" && <PerformanceView />}
@@ -228,7 +177,7 @@ export default function HomePage() {
           onClearName={handleClearName}
           onClearHistory={() => setSessionHistory([])}
           historyCount={sessionHistory.length}
-          onNavigate={setActivePage}
+          onNavigate={navigate}
           onReopenInstructions={() => setReopenedHowItWorks(true)}
           apiStatus={apiStatus}
           onRecheckApi={() => void checkApiStatus()}
