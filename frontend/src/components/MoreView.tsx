@@ -60,18 +60,18 @@ export default function MoreView({
       {/* Local Display Name Preferences (NOT an account profile — Section 10) */}
       <form
         onSubmit={handleSaveName}
-        className="glass-card rounded-[24px] p-5 sm:p-6"
+        className="study-panel rounded-md p-5 sm:p-6"
       >
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/20 text-[#36D9F5]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-md bg-blue-500/20 text-accent">
             <User className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="text-base font-bold text-[#F5F8FF]">
+            <h2 className="text-base font-bold text-ink">
               Local Display Name Preference
             </h2>
-            <p className="text-xs text-[#8095B8]">
-              Used strictly for your local browser greeting—not an account or identity.
+            <p className="text-xs text-muted">
+              Shown on your study notebook and stored in this browser.
             </p>
           </div>
         </div>
@@ -81,17 +81,17 @@ export default function MoreView({
             type="text"
             maxLength={40}
             value={draftName}
-            placeholder="Your name (optional)"
+            aria-label="Local display name" placeholder="Your name (optional)"
             onChange={(e) => {
               setDraftName(e.target.value);
               setNameError(null);
             }}
-            className="min-h-[46px] flex-1 rounded-xl border border-slate-700 bg-slate-950/75 px-3.5 text-base text-[#F5F8FF] placeholder-[#8095B8] focus:border-[#36D9F5] focus:outline-none sm:text-sm"
+            className="min-h-[46px] flex-1 rounded-md border border-line bg-inset px-3.5 text-base text-ink placeholder-[#8095B8] focus:border-accent focus:outline-none sm:text-sm"
           />
           <div className="flex gap-2">
             <button
               type="submit"
-              className="cta-gradient tap-press min-h-[46px] flex-1 rounded-xl px-5 text-xs font-bold text-white sm:flex-none"
+              className="action-fill tap-press min-h-[46px] flex-1 rounded-md px-5 text-xs font-bold text-ink sm:flex-none"
             >
               {nameSaved ? "Saved" : "Save Name"}
             </button>
@@ -102,7 +102,7 @@ export default function MoreView({
                   onClearName();
                   setDraftName("");
                 }}
-                className="min-h-[46px] rounded-xl border border-slate-700 px-4 text-xs font-semibold text-[#B7C7E2] hover:text-white"
+                className="min-h-[46px] rounded-md border border-line px-4 text-xs font-semibold text-body hover:text-accent"
               >
                 Clear
               </button>
@@ -110,15 +110,15 @@ export default function MoreView({
           </div>
         </div>
         {nameError && (
-          <p className="mt-2 text-xs text-[#FF788D]" role="alert">
+          <p className="mt-2 text-xs text-danger" role="alert">
             {nameError}
           </p>
         )}
       </form>
 
       {/* Research Pages */}
-      <div className="glass-card rounded-[24px] p-4 sm:p-5">
-        <h3 className="mb-3 px-1 text-xs font-bold tracking-wide text-[#8095B8] uppercase">
+      <div className="study-panel rounded-md p-4 sm:p-5">
+        <h3 className="mb-3 px-1 text-xs font-bold tracking-wide text-muted uppercase">
           Research &amp; Explainability
         </h3>
         <div className="space-y-2">
@@ -148,18 +148,18 @@ export default function MoreView({
                 key={item.id}
                 type="button"
                 onClick={() => onNavigate(item.id)}
-                className="tap-press flex min-h-[54px] w-full items-center justify-between rounded-2xl border border-slate-800/90 bg-slate-950/55 px-4 py-2.5 text-left transition hover:border-cyan-400/40"
+                className="tap-press flex min-h-[54px] w-full items-center justify-between rounded-md border border-line bg-inset px-4 py-2.5 text-left transition hover:border-cyan-400/40"
               >
                 <div className="flex items-center gap-3">
-                  <Icon className="h-4 w-4 shrink-0 text-[#36D9F5]" />
+                  <Icon className="h-4 w-4 shrink-0 text-accent" />
                   <div>
-                    <div className="text-sm font-bold text-[#F5F8FF]">
+                    <div className="text-sm font-bold text-ink">
                       {item.title}
                     </div>
-                    <div className="text-xs text-[#8095B8]">{item.sub}</div>
+                    <div className="text-xs text-muted">{item.sub}</div>
                   </div>
                 </div>
-                <ArrowRight className="h-4 w-4 shrink-0 text-[#8095B8]" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-muted" />
               </button>
             );
           })}
@@ -167,23 +167,23 @@ export default function MoreView({
       </div>
 
       {/* Help, Status & Privacy */}
-      <div className="glass-card space-y-3 rounded-[24px] p-5">
+      <div className="study-panel space-y-3 rounded-md p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-sm font-bold text-[#F5F8FF]">
-            <Server className="h-4 w-4 text-[#36D9F5]" />
+          <div className="flex items-center gap-2 text-sm font-bold text-ink">
+            <Server className="h-4 w-4 text-accent" />
             Model / API Status
           </div>
           <button
             type="button"
             onClick={onRecheckApi}
-            className="rounded-full border border-slate-700 px-3 py-1 text-xs font-semibold text-[#36D9F5] hover:border-cyan-400/40"
+            className="rounded-md border border-line px-3 py-1 text-xs font-semibold text-accent hover:border-cyan-400/40"
           >
             Refresh Status
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 rounded-2xl border border-slate-800 bg-slate-950/60 p-3.5 text-xs">
-          <div className="text-[#8095B8]">Status</div>
+        <div className="grid grid-cols-2 gap-2 rounded-md border border-line bg-inset p-3.5 text-xs">
+          <div className="text-muted">Status</div>
           <div
             className="text-right font-bold"
             style={{
@@ -193,20 +193,20 @@ export default function MoreView({
           >
             {apiStatus.state.toUpperCase()}
           </div>
-          <div className="text-[#8095B8]">Model</div>
-          <div className="text-right text-[#F5F8FF]">
+          <div className="text-muted">Model</div>
+          <div className="text-right text-ink">
             {apiStatus.details?.schema.model_name ?? "UNVERIFIED"}
           </div>
-          <div className="text-[#8095B8]">Threshold</div>
-          <div className="text-right text-[#F5F8FF]">
+          <div className="text-muted">Threshold</div>
+          <div className="text-right text-ink">
             {apiStatus.details?.schema.decision_threshold !== undefined
               ? apiStatus.details.schema.decision_threshold.toFixed(2)
               : "UNVERIFIED"}
           </div>
         </div>
 
-        <div className="flex items-start gap-2.5 rounded-2xl border border-slate-800 bg-slate-950/55 p-3.5 text-xs leading-relaxed text-[#B7C7E2]">
-          <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#36D9F5]" />
+        <div className="flex items-start gap-2.5 rounded-md border border-line bg-inset p-3.5 text-xs leading-relaxed text-body">
+          <Lock className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
           <div>
             <strong>Privacy &amp; Data Handling:</strong> No accounts, no patient
             identifiers, and no persistent form storage. Session estimates stay in
@@ -218,9 +218,9 @@ export default function MoreView({
           <button
             type="button"
             onClick={onReopenInstructions}
-            className="tap-press flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/70 text-xs font-semibold text-[#F5F8FF] hover:border-cyan-400/40"
+            className="tap-press flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-line bg-inset text-xs font-semibold text-ink hover:border-cyan-400/40"
           >
-            <HelpCircle className="h-4 w-4 text-[#36D9F5]" />
+            <HelpCircle className="h-4 w-4 text-accent" />
             Reopen &ldquo;How It Works&rdquo;
           </button>
 
@@ -228,14 +228,14 @@ export default function MoreView({
             type="button"
             onClick={onClearHistory}
             disabled={historyCount === 0}
-            className="tap-press flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-rose-400/30 bg-rose-500/10 text-xs font-semibold text-[#FF788D] disabled:opacity-40"
+            className="tap-press flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-rose-400/30 bg-rose-500/10 text-xs font-semibold text-danger disabled:opacity-40"
           >
             <Eraser className="h-4 w-4" />
             Clear Session History ({historyCount})
           </button>
         </div>
 
-        <div className="pt-2 text-center text-[11px] text-[#8095B8]">
+        <div className="pt-2 text-center text-xs text-muted">
           NeoRisk-XAI Web Workbench · Build v1.0.0 · Retrospective Research Prototype
         </div>
       </div>

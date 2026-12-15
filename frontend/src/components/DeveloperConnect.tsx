@@ -25,13 +25,13 @@ export default function DeveloperConnect({
     <div
       className={
         compact
-          ? "flex flex-wrap items-center justify-between gap-2 text-xs text-[#8095B8]"
-          : "glass-card flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 text-xs"
+          ? "flex flex-wrap items-center justify-between gap-2 text-xs text-muted"
+          : "study-panel flex flex-wrap items-center justify-between gap-3 rounded-md px-4 py-3 text-xs"
       }
     >
-      <div className="text-[#B7C7E2]">
-        Developed by <strong className="text-[#F5F8FF]">Kanishk Bhardwaj</strong>
-        <span className="hidden sm:inline text-[#8095B8]">
+      <div className="text-body">
+        Developed by <strong className="text-ink">Kanishk Bhardwaj</strong>
+        <span className="hidden sm:inline text-muted">
           {" "}
           · NeoRisk-XAI Research Prototype
         </span>
@@ -41,9 +41,9 @@ export default function DeveloperConnect({
         <a
           href="mailto:kanishkbhardwaj007@gmail.com"
           aria-label="Email Kanishk Bhardwaj"
-          className="tap-press inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/75 px-3 py-1 text-xs font-medium text-[#F5F8FF] transition hover:border-cyan-400/50 hover:text-[#36D9F5]"
+          className="tap-press inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-line bg-inset px-3 py-1 text-xs font-medium text-ink transition hover:border-cyan-400/50 hover:text-accent"
         >
-          <Mail className="h-3.5 w-3.5 text-[#36D9F5]" />
+          <Mail className="h-3.5 w-3.5 text-accent" />
           <span>Email</span>
         </a>
 
@@ -52,9 +52,9 @@ export default function DeveloperConnect({
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Kanishk Bhardwaj GitHub Profile"
-          className="tap-press inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/75 px-3 py-1 text-xs font-medium text-[#F5F8FF] transition hover:border-cyan-400/50 hover:text-[#36D9F5]"
+          className="tap-press inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-line bg-inset px-3 py-1 text-xs font-medium text-ink transition hover:border-cyan-400/50 hover:text-accent"
         >
-          <GitHubIcon className="h-3.5 w-3.5 text-[#36D9F5]" />
+          <GitHubIcon className="h-3.5 w-3.5 text-accent" />
           <span>GitHub</span>
         </a>
       </div>

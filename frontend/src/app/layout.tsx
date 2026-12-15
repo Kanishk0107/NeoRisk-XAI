@@ -17,11 +17,11 @@ function getMetadataBase(): URL {
 export const metadata: Metadata = {
   metadataBase: getMetadataBase(),
   title: {
-    default: "NeoRisk-XAI | Neonatal Risk Estimation & Explainable AI",
+    default: "Neonatal Risk Atlas | NeoRisk-XAI",
     template: "%s | NeoRisk-XAI",
   },
   description:
-    "Retrospective neonatal mortality risk estimation research workbench built on the 2023 US NCHS linked cohort using calibrated CatBoost and exact TreeSHAP.",
+    "Explore neonatal versus postneonatal timing among linked US infant deaths using calibrated CatBoost estimates and TreeSHAP feature attributions.",
   keywords: [
     "NeoRisk-XAI",
     "neonatal mortality risk",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: "NeoRisk-XAI",
-    title: "NeoRisk-XAI | Neonatal Risk Estimation & Explainable AI",
+    title: "Neonatal Risk Atlas | NeoRisk-XAI",
     description:
       "Experimental research demonstration for retrospective neonatal mortality risk estimation with calibrated CatBoost and exact TreeSHAP.",
     images: [
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "NeoRisk-XAI | Neonatal Risk Estimation & Explainable AI",
+    title: "Neonatal Risk Atlas | NeoRisk-XAI",
     description:
       "Calibrated CatBoost + Exact TreeSHAP retrospective neonatal risk research workbench.",
     images: ["/logo.png"],
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#050B18",
+  themeColor: "#203d34",
 };
 
 export default function RootLayout({
@@ -90,8 +90,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
+    <html lang="en">
+      <body className="min-h-screen antialiased">
         {children}
       </body>
     </html>
