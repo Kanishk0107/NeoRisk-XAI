@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+import AtlasSplash from "@/components/AtlasSplash";
 import AppShell, { ApiStatusInfo } from "@/components/AppShell";
 import { InstructionsPage } from "@/components/OnboardingFlow";
 import OverviewView from "@/components/OverviewView";
@@ -33,6 +34,17 @@ const PerformanceView = dynamic(() =>
 );
 
 export default function HomePage() {
+  const [showSplash, setShowSplash] = useState(false);
+  const dismissSplash = useCallback(() => setShowSplash(false), []);
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem("neorisk.atlas.intro.v2")) return;
+      sessionStorage.setItem("neorisk.atlas.intro.v2", "seen");
+    } catch {
+      /* The atlas also works when storage is unavailable. */
+    }
+    setShowSplash(true);
+  }, []);
   const [reopenedHowItWorks, setReopenedHowItWorks] = useState(false);
 
   const [activePage, setActivePage] = useState<PageId>("overview");
@@ -133,56 +145,60 @@ export default function HomePage() {
   }
 
   return (
-    <AppShell
-      activePage={activePage}
-      onNavigate={navigate}
-      displayName={displayName}
-      onClearName={handleClearName}
-      onClearHistory={() => setSessionHistory([])}
-      onReopenInstructions={() => setReopenedHowItWorks(true)}
-      apiStatus={apiStatus}
-      onRecheckApi={() => void checkApiStatus()}
-    >
-      {activePage === "overview" && (
-        <OverviewView
-          displayName={displayName}
-          history={sessionHistory}
-          onNavigate={navigate}
-          onSelectHistoryEntry={handleInspectHistoryEntry}
-        />
-      )}
-      {activePage === "predict" && (
-        <PredictorView
-          inspectedResult={inspectedResult}
-          onClearInspected={() => setInspectedResult(null)}
-          onRecordEstimate={handleRecordEstimate}
-          onNavigate={navigate}
-        />
-      )}
-      {activePage === "analytics" && <PerformanceView />}
-      {activePage === "history" && (
-        <HistoryView
-          history={sessionHistory}
-          onClearHistory={() => setSessionHistory([])}
-          onInspectEntry={handleInspectHistoryEntry}
-        />
-      )}
-      {activePage === "explainability" && <ExplainabilityView />}
-      {activePage === "methodology" && <MethodologyView />}
-      {activePage === "about" && <AboutView />}
-      {activePage === "more" && (
-        <MoreView
-          displayName={displayName}
-          onUpdateName={handleUpdateName}
-          onClearName={handleClearName}
-          onClearHistory={() => setSessionHistory([])}
-          historyCount={sessionHistory.length}
-          onNavigate={navigate}
-          onReopenInstructions={() => setReopenedHowItWorks(true)}
-          apiStatus={apiStatus}
-          onRecheckApi={() => void checkApiStatus()}
-        />
-      )}
-    </AppShell>
+    <>
+      {showSplash && <AtlasSplash onDismiss={dismissSplash} />}
+      <AppShell
+        activePage={activePage}
+        onNavigate={navigate}
+        displayName={displayName}
+        onClearName={handleClearName}
+        onClearHistory={() => setSessionHistory([])}
+        onReopenInstructions={() => setReopenedHowItWorks(true)}
+        apiStatus={apiStatus}
+        onRecheckApi={() => void checkApiStatus()}
+      >
+        {activePage === "overview" && (
+          <OverviewView
+            displayName={displayName}
+            history={sessionHistory}
+            onNavigate={navigate}
+            onSelectHistoryEntry={handleInspectHistoryEntry}
+          />
+        )}
+        {activePage === "predict" && (
+          <PredictorView
+            inspectedResult={inspectedResult}
+            onClearInspected={() => setInspectedResult(null)}
+            onRecordEstimate={handleRecordEstimate}
+            onNavigate={navigate}
+          />
+        )}
+        {activePage === "analytics" && <PerformanceView />}
+        {activePage === "history" && (
+          <HistoryView
+            history={sessionHistory}
+            onClearHistory={() => setSessionHistory([])}
+            onInspectEntry={handleInspectHistoryEntry}
+          />
+        )}
+        {activePage === "explainability" && <ExplainabilityView />}
+        {activePage === "methodology" && <MethodologyView />}
+        {activePage === "about" && <AboutView />}
+        {activePage === "more" && (
+          <MoreView
+            onReplaySplash={() => setShowSplash(true)}
+            displayName={displayName}
+            onUpdateName={handleUpdateName}
+            onClearName={handleClearName}
+            onClearHistory={() => setSessionHistory([])}
+            historyCount={sessionHistory.length}
+            onNavigate={navigate}
+            onReopenInstructions={() => setReopenedHowItWorks(true)}
+            apiStatus={apiStatus}
+            onRecheckApi={() => void checkApiStatus()}
+          />
+        )}
+      </AppShell>
+    </>
   );
 }

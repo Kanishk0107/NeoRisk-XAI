@@ -45,6 +45,8 @@ export default function CohortPlate() {
           return (
             <polygon
               key={i}
+              className="cohort-ridge"
+              style={{ animationDelay: `${i * 9}ms` }}
               points={x + "," + y + " " + points + " " + (x + 308) + "," + y}
               fill="#213e36"
               stroke={i % 5 === 0 ? "#e0f2ae" : "#a7c790"}

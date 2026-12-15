@@ -675,8 +675,9 @@ export default function PredictorView({
                     stroke="url(#nrRingGrad)"
                     strokeWidth="13"
                     strokeLinecap="round"
+                    style={{"--arc-length": filledArc} as React.CSSProperties}
                     strokeDasharray={`${filledArc} ${fullCirc}`}
-                    className="transition-all duration-500"
+                    className="estimate-arc transition-all duration-500"
                   />
                 </g>
               </svg>
@@ -831,7 +832,7 @@ export default function PredictorView({
                       </div>
                       <div className="mt-2 h-2 w-full overflow-hidden rounded-md bg-inset">
                         <div
-                          className="h-full rounded-md transition-all duration-300"
+                          className="attribution-bar h-full rounded-md transition-all duration-300"
                           style={{
                             width: `${Math.max(4, pct)}%`,
                             background: pushesHigher

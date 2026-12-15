@@ -132,3 +132,27 @@ test("automated WCAG checks on each primary view", async ({ page }) => {
       .toEqual([]);
   }
 });
+
+test("atlas introduction, reduced motion and installed icons", async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("/#more");
+  const splash=page.getByRole("dialog",{name:"Neonatal Risk Atlas"});
+  await expect(splash).toBeVisible();
+  await expect(splash.getByRole("button",{name:"Enter atlas"})).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(splash).toHaveCount(0);
+  await expect(page.getByRole("heading",{name:"Preferences & help"})).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("button",{name:"Replay atlas introduction"})).toBeVisible();
+  await expect(splash).toHaveCount(0);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.getByRole("button",{name:"Replay atlas introduction"}).click();
+  await expect(splash).toBeVisible();
+  expect(await splash.locator("path").first().evaluate(el=>getComputedStyle(el).animationName)).toBe("none");
+  await expect(splash).toHaveCount(0);
+  for(const path of ["/favicon.ico","/icon.png","/apple-icon.png","/atlas-192.png","/atlas-512.png"]){
+    const response=await page.request.get(path);
+    expect(response.ok()).toBeTruthy();
+    expect(response.headers()["content-type"]).toMatch(/^image\//);
+  }
+});

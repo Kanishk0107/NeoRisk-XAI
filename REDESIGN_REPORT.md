@@ -45,3 +45,11 @@ Installed globally for Codex and verified with the Skills CLI: find-skills, fron
 Lighthouse measurements represent one simulated mobile lab run. Field INP requires real-user traffic. The accessibility scan does not establish full WCAG conformance. The original trained artifacts, model bundle, preprocessing, inference route and decision policy were preserved. The website remains a non-clinical demonstration, with no external validation implied.
 
 The changes were prepared on `redesign/neorisk-xai-v2`. The Cloud workspace became read-only after the initial production build. Final fixes, measurements and Git delivery were completed from a writable recovery checkout.
+
+## Splash screen and motion update
+
+A brief atlas introduction now appears on the first visit in each tab session. Enter atlas and Escape both dismiss it. Preferences & help includes a replay control. Three traced ridges form the new atlas mark, shared by the splash, sidebar, favicon, Apple touch icon and installable app icons.
+
+Switching cohort windows reveals the gestational-week ridges in order. A calculated estimate draws the probability arc and reveals the local SHAP bars. Reduced-motion settings show the graphics in their final positions and shorten the introduction.
+
+[Desktop splash](docs/screenshots/splash-desktop.png) · [Mobile splash](docs/screenshots/splash-mobile.png)
