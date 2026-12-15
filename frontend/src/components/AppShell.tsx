@@ -1,5 +1,6 @@
 "use client";
 
+import AtlasMark from "./AtlasMark";
 import React, { useEffect, useRef, useState } from "react";
 import {
   Activity,
@@ -53,7 +54,7 @@ function Brand() {
   return (
     <span className="brand">
       <span className="brand-mark" aria-hidden="true">
-        <Activity size={24} />
+        <AtlasMark />
       </span>
       NeoRisk<span className="brand-xai">XAI</span>
     </span>

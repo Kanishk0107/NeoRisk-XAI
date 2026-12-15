@@ -22,6 +22,7 @@ interface MoreViewProps {
   onClearHistory: () => void;
   historyCount: number;
   onNavigate: (page: PageId) => void;
+  onReplaySplash: () => void;
   onReopenInstructions: () => void;
   apiStatus: ApiStatusInfo;
   onRecheckApi: () => void;
@@ -34,6 +35,7 @@ export default function MoreView({
   onClearHistory,
   historyCount,
   onNavigate,
+  onReplaySplash,
   onReopenInstructions,
   apiStatus,
   onRecheckApi,
@@ -215,6 +217,7 @@ export default function MoreView({
         </div>
 
         <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2">
+          <button type="button" className="min-h-[44px] rounded-md border border-line px-4 text-sm" onClick={onReplaySplash}>Replay atlas introduction</button>
           <button
             type="button"
             onClick={onReopenInstructions}
